@@ -21,39 +21,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./tokens.css" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-      :root {
-        --bg: #0a0a0a;
-        --surface: #141414;
-        --surface2: #1d1d1d;
-        --line: rgba(255,255,255,.14);
-        --line-soft: rgba(255,255,255,.07);
-        --fg: #f4f4f4;
-        --text-soft: #a3a3a3;
-        --text-muted: #6e6e6e;
-        --accent: #ff3d3d;
-        --accent-soft: #ff6b6b;
-        --accent-dim: rgba(255,61,61,.14);
-        --font-display: "DotGothic16", monospace;
-        --font-body: "Space Grotesk", system-ui, sans-serif;
-        --font-mono: "JetBrains Mono", monospace;
-      }
-
-      html.light {
-        --bg: #f4f4f4;
-        --surface: #ececec;
-        --surface2: #e2e2e2;
-        --line: rgba(0,0,0,.16);
-        --line-soft: rgba(0,0,0,.08);
-        --fg: #111;
-        --text-soft: #444;
-        --text-muted: #777;
-        --accent: #dc2626;
-        --accent-soft: #b91c1c;
-        --accent-dim: rgba(220,38,38,.12);
-      }
 
       html { scroll-behavior: smooth; transition: background .3s, color .3s; }
 
@@ -327,7 +297,7 @@
       .btn:hover::after { transform: scaleX(1); }
       .btn span { position: relative; z-index: 1; }
       .btn-ghost { border-color: var(--line); color: var(--text-soft); }
-      .btn-ghost::after { background: var(--surface2); }
+      .btn-ghost::after { background: var(--surface-2); }
       .btn-ghost:hover { color: var(--fg); }
       .btn-accent { border-color: var(--accent); color: var(--accent); }
       .btn-accent::after { background: var(--accent); }
@@ -462,7 +432,7 @@
         border: 1px solid var(--line);
         display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
-        background: var(--surface2);
+        background: var(--surface-2);
         position: relative;
         overflow: hidden;
       }
@@ -1115,6 +1085,8 @@
         function apply(light) {
           document.documentElement.classList.toggle("light", light);
           toggle.setAttribute("aria-pressed", String(light));
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
           try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
         }
         try {
