@@ -1082,19 +1082,37 @@
       /* --- THEME TOGGLE --- */
       (function () {
         const toggle = document.getElementById("theme-toggle");
-        function apply(light) {
+        const media = window.matchMedia("(prefers-color-scheme: light)");
+        let mode = "auto";
+        function isLight() { return mode === "light" || (mode === "auto" && media.matches); }
+        function apply() {
+          const light = isLight();
           document.documentElement.classList.toggle("light", light);
-          toggle.setAttribute("aria-pressed", String(light));
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
-          try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+          const labels = {
+            auto: "Thème automatique",
+            light: "Thème clair — cliquer pour le thème sombre",
+            dark: "Thème sombre — cliquer pour le thème automatique",
+          };
+          if (toggle) {
+            toggle.setAttribute("aria-label", labels[mode]);
+            toggle.title = labels[mode];
+            toggle.dataset.themeMode = mode;
+            toggle.setAttribute("aria-pressed", String(mode === "light"));
+          }
         }
         try {
-          if (localStorage.getItem("theme") === "light") apply(true);
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark" || stored === "auto") mode = stored;
         } catch (e) {}
+        apply();
+        media.addEventListener("change", apply);
         if (toggle) {
           toggle.addEventListener("click", function () {
-            apply(!document.documentElement.classList.contains("light"));
+            mode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
+            try { localStorage.setItem("theme", mode); } catch (e) {}
+            apply();
           });
         }
       })();
