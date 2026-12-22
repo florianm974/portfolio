@@ -65,7 +65,7 @@
       .theme-toggle:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
       .theme-toggle svg { width: 15px; height: 15px; }
       .icon-moon { display: block; }
-      .icon-sun { display: none; }
+      .icon-sun, .icon-auto { display: none; }
       html.light .icon-moon { display: none; }
       html.light .icon-sun { display: block; }
 
@@ -735,7 +735,8 @@
       </ul>
       <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le thème" aria-pressed="false" type="button">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       </button>
       <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -1100,6 +1101,12 @@
             toggle.title = labels[mode];
             toggle.dataset.themeMode = mode;
             toggle.setAttribute("aria-pressed", String(mode === "light"));
+            const moon = toggle.querySelector(".icon-moon");
+            const sun = toggle.querySelector(".icon-sun");
+            const auto = toggle.querySelector(".icon-auto");
+            if (moon) moon.style.display = mode === "dark" ? "block" : "none";
+            if (sun) sun.style.display = mode === "light" ? "block" : "none";
+            if (auto) auto.style.display = mode === "auto" ? "block" : "none";
           }
         }
         try {
