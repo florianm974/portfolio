@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tokens.css — Système visuel commun
+   tokens.css - Système visuel commun
    Source de vérité : C:\Users\Florian\Projets\repos\design-system\tokens.css
    Copié à l'identique dans : florian-links, prompt-forge, portfolio
 
@@ -9,7 +9,7 @@
    Règles :
    - 1 palette neutre + 1 accent (rouge) + 2 états sémantiques max
    - 3 rôles typographiques : display (pixel) / body / mono
-   - 3 rayons : 0 / 2 / 4 px — pas de pill, pas de gros arrondi
+   - 3 rayons : 0 / 2 / 4 px, pas de pill, pas de gros arrondi
    - espacement sur base 4
    ========================================================================== */
 
