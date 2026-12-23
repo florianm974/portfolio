@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Florian — Informatique &amp; IA · La Réunion</title>
+    <title>Florian · Informatique &amp; IA · La Réunion</title>
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="description" content="Étudiant L3 Informatique à l'Université de La Réunion, spécialisé en IA et développement full-stack. Découvrez mes projets et contactez-moi." />
-    <meta property="og:title" content="Florian — Informatique &amp; IA · La Réunion" />
+    <meta property="og:title" content="Florian · Informatique &amp; IA · La Réunion" />
     <meta property="og:description" content="Étudiant L3 en IA &amp; dev full-stack. Projets : KSOS, Prompt Forge, Florian Links." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://florianm974.github.io/portfolio/" />
@@ -65,7 +65,7 @@
         mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 0%, transparent 78%);
       }
 
-      /* ── THEME TOGGLE ── */
+      /* THEME TOGGLE */
       .theme-toggle {
         width: 34px; height: 34px;
         background: transparent;
@@ -84,7 +84,7 @@
       html.light .icon-moon { display: none; }
       html.light .icon-sun { display: block; }
 
-      /* ── NAV ── */
+      /* NAV */
       nav {
         position: fixed;
         top: 0; left: 0; right: 0;
@@ -162,7 +162,7 @@
       }
       .nav-mobile a:hover { color: var(--accent); }
 
-      /* ── HERO ── */
+      /* HERO */
       #hero {
         position: relative;
         display: flex;
@@ -181,7 +181,7 @@
       .hero-glyph-tl { bottom: 24px; left: 40px; }
       .hero-glyph-br { bottom: 24px; right: 40px; transform: rotate(180deg); }
 
-      /* bannière — visible seulement si ./assets/hero.jpg est bien présent */
+      /* bannière visible seulement si ./assets/hero.jpg est bien présent */
       .hero-banner {
         display: none;
         position: relative;
@@ -318,7 +318,7 @@
         animation: riseIn .8s ease forwards 1.3s;
       }
 
-      /* ── BUTTONS ── */
+      /* BUTTONS */
       .btn {
         display: inline-block;
         font-family: var(--font-mono);
@@ -356,7 +356,7 @@
       .btn-form::after { background: var(--fg); }
       .btn-form:hover { color: var(--bg); }
 
-      /* ── LAYOUT ── */
+      /* LAYOUT */
       .container { max-width: 1120px; margin: 0 auto; padding: 0 3rem; position: relative; z-index: 1; }
       section { position: relative; }
 
@@ -380,7 +380,7 @@
         margin-bottom: 3.4rem;
       }
 
-      /* ── ABOUT ── */
+      /* ABOUT */
       #about { padding: 3rem 0 5rem; }
       .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 5rem; align-items: start; }
       .about-text p { font-size: 1rem; color: var(--text-soft); margin-bottom: 1.4rem; }
@@ -422,7 +422,7 @@
       .tag.learning { border-style: dashed; color: var(--text-muted); }
       .tag.learning:hover { border-color: var(--accent); color: var(--accent); }
 
-      /* ── FORMATION ── */
+      /* FORMATION */
       #formation { padding: 0 0 5rem; }
       .formation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
       .formation-card {
@@ -451,7 +451,7 @@
       }
       .formation-sub { font-size: .9rem; color: var(--text-soft); }
 
-      /* ── PROJECTS ── */
+      /* PROJECTS */
       #projects { padding: 3rem 0 7rem; }
       .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
       .proj-card {
@@ -552,7 +552,7 @@
       }
       .proj-link:hover { gap: .85rem; border-color: var(--accent); }
 
-      /* ── CONTACT ── */
+      /* CONTACT */
       #contact { padding: 3rem 0 8rem; text-align: center; }
       .contact-wrap { max-width: 620px; margin: 0 auto; }
       .contact-q {
@@ -580,7 +580,7 @@
       }
       .soc-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
 
-      /* ── FOOTER ── */
+      /* FOOTER */
       footer {
         position: relative;
         z-index: 1;
@@ -599,14 +599,14 @@
       }
       .foot-orn { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .5; display: inline-block; }
 
-      /* ── REVEAL ── */
+      /* REVEAL */
       .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
       .reveal.in { opacity: 1; transform: none; }
       .orn-divider.reveal.in { opacity: .6; }
 
       @keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-      /* ── SCROLL PROGRESS ── */
+      /* SCROLL PROGRESS */
       .scroll-progress {
         position: fixed;
         top: 0; left: 0;
@@ -617,7 +617,7 @@
         pointer-events: none;
       }
 
-      /* ── BACK TO TOP ── */
+      /* BACK TO TOP */
       .back-to-top {
         position: fixed;
         bottom: 2rem; right: 2rem;
@@ -637,7 +637,7 @@
       .back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
       .back-to-top:hover { border-color: var(--accent); color: var(--accent); }
 
-      /* ── CONTACT FORM ── */
+      /* CONTACT FORM */
       .contact-form { margin-top: 2.5rem; text-align: left; }
       .contact-actions {
         display: flex;
@@ -682,7 +682,7 @@
         .back-to-top { bottom: 1rem; right: 1rem; }
       }
 
-      /* ── CURSOR ── */
+      /* CURSOR */
       .cursor-follower {
         position: fixed;
         pointer-events: none;
@@ -697,10 +697,10 @@
       }
       .cursor-follower.visible { opacity: 1; transform: translate(-50%,-50%) scale(1); }
 
-      /* ── PARTICLES CANVAS ── */
+      /* PARTICLES CANVAS */
       #particles-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 
-      /* ── CHAR REVEAL ── */
+      /* CHAR REVEAL */
       .char-reveal {
         display: inline-block;
         opacity: 0;
@@ -709,7 +709,7 @@
       }
       .char-reveal.in { opacity: 1; transform: none; }
 
-      /* ── STATS ── */
+      /* STATS */
       .stats-row {
         display: flex;
         justify-content: center;
@@ -853,11 +853,11 @@
         <div class="hero-line" aria-hidden="true"><span></span></div>
         <p class="hero-desc">
           Je construis des <strong>outils IA concrets</strong>, des automatisations et des
-          expériences web — passionné par les systèmes privacy-first et l'open-source.
+          expériences web. Passionné par les systèmes privacy-first et l'open-source.
         </p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-accent"><span>Voir mes projets</span></a>
-          <a href="https://www.overleaf.com/read/kdfsgkcfmhny#edb638" class="btn" target="_blank" rel="noopener"><span>Télécharger mon CV</span></a>
+          <a href="./assets/cv.pdf" class="btn" download="CV_Florian_Marianne.pdf" type="application/pdf"><span>Télécharger mon CV</span></a>
           <a href="#contact" class="btn btn-ghost"><span>Me contacter</span></a>
         </div>
       </div>
@@ -876,7 +876,7 @@
               Étudiant en <em>Licence Informatique (L3)</em> à l'Université de La
               Réunion, je me spécialise en <strong>intelligence artificielle</strong>
               et développement full-stack. Ma curiosité me pousse à toujours
-              construire — agents IA, outils d'automatisation, interfaces web.
+              construire : agents IA, outils d'automatisation, interfaces web.
             </p>
             <p>
               Mes projets naissent de <em>vraies frustrations</em> et d'une envie
@@ -957,9 +957,9 @@
         </div>
         <div class="formation-grid">
           <div class="formation-card reveal">
-            <p class="formation-year">2024 — 2027</p>
+            <p class="formation-year">2024 - 2027</p>
             <p class="formation-title">Licence Informatique (L3)</p>
-            <p class="formation-sub">Université de La Réunion — Parcours IA</p>
+            <p class="formation-sub">Université de La Réunion · Parcours IA</p>
           </div>
           <div class="formation-card reveal">
             <p class="formation-year">2024</p>
@@ -1003,7 +1003,7 @@
                 </svg>
               </div>
               <div>
-                <p class="proj-badge">Projet Principal · 2026–présent</p>
+                <p class="proj-badge">Projet Principal · 2026 - présent</p>
                 <h3 class="proj-name lg">KSOS</h3>
                 <p class="proj-desc">
                   Portail collaboratif regroupant les jeux et projets de quatre développeurs.
@@ -1016,8 +1016,8 @@
                   <span class="ptag">GitHub API</span>
                   <span class="ptag">Service Worker</span>
                 </div>
-                <a href="https://florianm974.github.io/KSOS/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site →</a>
-                <a href="https://github.com/florianm974/KSOS" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub →</a>
+                <a href="https://florianm974.github.io/KSOS/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                <a href="https://github.com/florianm974/KSOS" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub</a>
               </div>
             </div>
           </div>
@@ -1044,8 +1044,8 @@
               <span class="ptag">HTML/CSS</span>
               <span class="ptag">AI Tooling</span>
             </div>
-            <a href="https://florianm974.github.io/prompt-forge/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site →</a>
-            <a href="https://github.com/florianm974/prompt-forge" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub →</a>
+            <a href="https://florianm974.github.io/prompt-forge/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site</a>
+            <a href="https://github.com/florianm974/prompt-forge" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub</a>
           </div>
 
           <!-- florian-links -->
@@ -1060,15 +1060,15 @@
             <h3 class="proj-name">Florian Links</h3>
             <p class="proj-desc">
               Linktree personnel minimal et épuré. Zéro dépendance, animations
-              CSS, thème clair/sombre — alternatif privacy-first aux plateformes tierces.
+              CSS, thème clair/sombre, une alternative privacy-first aux plateformes tierces.
             </p>
             <div class="proj-tags">
               <span class="ptag">HTML</span>
               <span class="ptag">CSS</span>
               <span class="ptag">Vanilla JS</span>
             </div>
-            <a href="https://florianm974.github.io/florian-links/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site →</a>
-            <a href="https://github.com/florianm974/florian-links" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub →</a>
+            <a href="https://florianm974.github.io/florian-links/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site</a>
+            <a href="https://github.com/florianm974/florian-links" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub</a>
           </div>
 
         </div>
@@ -1153,8 +1153,8 @@
           if (meta) meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
           const labels = {
             auto: "Thème automatique",
-            light: "Thème clair — cliquer pour le thème sombre",
-            dark: "Thème sombre — cliquer pour le thème automatique",
+            light: "Thème clair, cliquer pour le thème sombre",
+            dark: "Thème sombre, cliquer pour le thème automatique",
           };
           if (toggle) {
             toggle.setAttribute("aria-label", labels[mode]);

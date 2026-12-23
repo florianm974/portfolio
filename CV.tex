@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=1.2cm,right=1.2cm,top=0.9cm,bottom=0.8cm]{geometry}
+\usepackage{paracol}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% ---------- Couleurs (identiques au CV de stage) ----------
+\definecolor{SlateGrey}{HTML}{333333}
+\definecolor{LightGrey}{HTML}{666666}
+\definecolor{DarkBurgundy}{HTML}{6B1E2E}
+\definecolor{Burgundy}{HTML}{8B2635}
+
+\hypersetup{hidelinks}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.9cm}
+\color{SlateGrey}
+
+% ---------- Listes ----------
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1pt,parsep=0pt,
+  label={\color{Burgundy}\small\textbullet}}
+
+% ---------- Icônes dessinées (pas de FontAwesome disponible) ----------
+\newcommand{\iconcal}{\tikz[baseline=-0.5ex]{%
+  \draw[Burgundy,line width=0.6pt,rounded corners=0.6pt](0,-0.8ex)rectangle(1.45ex,0.9ex);
+  \fill[Burgundy](0,0.35ex)rectangle(1.45ex,0.9ex);
+  \fill[Burgundy](0.25ex,0.9ex)rectangle(0.4ex,1.25ex);
+  \fill[Burgundy](1.05ex,0.9ex)rectangle(1.2ex,1.25ex);}}
+\newcommand{\iconpin}{\tikz[baseline=-0.5ex]{%
+  \fill[Burgundy](0.6ex,0.45ex)circle(0.62ex);
+  \fill[Burgundy](0.1ex,0.25ex)--(1.1ex,0.25ex)--(0.6ex,-0.95ex)--cycle;
+  \fill[white](0.6ex,0.45ex)circle(0.22ex);}}
+\newcommand{\iconphone}{\tikz[baseline=-0.5ex]{%
+  \draw[Burgundy,line width=0.6pt,rounded corners=0.5pt](0.1ex,-0.9ex)rectangle(1.1ex,1.0ex);
+  \fill[Burgundy](0.45ex,-0.6ex)rectangle(0.75ex,-0.45ex);}}
+
+% ---------- Titre de section ----------
+\newcommand{\cvsection}[1]{%
+  \vspace{5pt}%
+  {\color{DarkBurgundy}\large\bfseries\MakeUppercase{#1}}\par
+  \nointerlineskip\vspace{2pt}%
+  {\color{DarkBurgundy}\rule{\linewidth}{1.6pt}}\par
+  \vspace{4pt}}
+
+% ---------- Entrée : titre, sous-titre, date et lieu avec icônes ----------
+\newcommand{\cvevent}[4]{%
+  {\large #1}\par
+  \ifx\relax#2\relax\else{\color{Burgundy}\bfseries #2}\par\fi
+  {\small\color{LightGrey}#3\ifx\relax#4\relax\else\quad|\quad #4\fi}\par
+  \vspace{3pt}}
+
+% ---------- Séparateur pointillé ----------
+\newcommand{\divider}{\vspace{2pt}\par\noindent
+  \tikz\draw[dash pattern=on 2pt off 2pt,LightGrey!55](0,0)--(\linewidth,0);\par\vspace{3pt}}
+
+% ---------- Tag arrondi ----------
+\newcommand{\cvtag}[1]{\leavevmode%
+  \tikz[baseline=(char.base)]\node[anchor=text,draw=SlateGrey!35,
+    inner xsep=1.1ex,inner ysep=0.8ex,text height=1.5ex,text depth=.25ex,
+    rounded corners=0.5ex](char){\small #1};\hskip 3pt minus 1pt\relax}
+
+\linespread{1.0}\selectfont
+
+\newcommand{\cvgroup}[1]{{\small\bfseries\color{LightGrey}#1}\par\vspace{3pt}}
+
+\begin{document}\raggedright
+
+% =========================== EN-TÊTE ===========================
+{\Huge\bfseries\MakeUppercase{Florian Marianne}}\par
+\vspace{4pt}
+{\color{DarkBurgundy}\bfseries Étudiant en L3 Informatique \quad·\quad Développement web \& IA}\par
+\vspace{6pt}
+{\small\bfseries
+\href{mailto:flo.marianne31@proton.me}{{\color{Burgundy}@}\ flo.marianne31@proton.me}
+\hfill \iconphone\ 06 92 57 96 53
+\hfill \iconpin\ Trois-Bassins, La Réunion (974)}\par
+\vspace{2pt}
+{\small
+\href{https://github.com/florianm974}{{\color{Burgundy}\bfseries GitHub}\ \ github.com/florianm974}
+\hfill
+\href{https://florianm974.github.io/portfolio/}{{\color{Burgundy}\bfseries Portfolio}\ \ florianm974.github.io/portfolio}}\par
+
+\columnratio{0.64}
+\begin{paracol}{2}
+
+% =========================== COLONNE GAUCHE ===========================
+
+\cvsection{Profil}
+
+Étudiant en L3 Informatique à l'Université de La Réunion, passionné par l'IA, l'automatisation et les outils respectueux de la vie privée. Je développe des projets web en JavaScript et fais tourner des modèles de langage en local. Objectif : master IA.
+
+\cvsection{Expérience}
+
+\cvevent{Stagiaire -- sujet orienté IA}{ID Logistics}{12/2026 -- 01/2027}{Le Port}
+\begin{itemize}
+  \item Stage de L3 au sein du service SI et projets opérationnels.
+\end{itemize}
+
+
+\cvsection{Projets}
+
+\cvevent{Prompt Forge}{Générateur de prompts IA}{2026}{JavaScript, GitHub Pages}
+\begin{itemize}
+  \item Outil en JavaScript vanilla, sans dépendances : modes chatbot et génération d'images, modèles par cas d'usage.
+  \item Export et partage par URL, interface responsive.
+\end{itemize}
+
+\divider
+
+\cvevent{KSOS}{Portail collaboratif de développeurs}{2026}{JavaScript, Tailwind CSS}
+\begin{itemize}
+  \item Portail regroupant les projets et jeux de quatre développeurs.
+\end{itemize}
+
+\divider
+
+\cvevent{Veille IA automatisée}{Projet personnel}{2026}{n8n, Docker, Ollama}
+\begin{itemize}
+  \item Workflow local : flux RSS, résumé par un LLM, envoi sur Discord.
+\end{itemize}
+
+\cvsection{Formation}
+
+\cvevent{Licence Informatique (en cours)}{Université de La Réunion}{2024 -- 2027}{Saint-Denis}
+\begin{itemize}
+  \item Algorithmique, programmation (Python, C, Java, OCaml), bases de données, réseaux et systèmes.
+  \item Projets : visualiseur 3D (C/SDL2), application Java EE en binôme, jeu Python orienté objet.
+\end{itemize}
+
+\divider
+
+\cvevent{Baccalauréat général}{Lycée de Trois-Bassins}{2024}{}
+
+% =========================== COLONNE DROITE ===========================
+\switchcolumn
+
+\cvsection{Compétences}
+
+\cvgroup{Web}
+\cvtag{JavaScript}
+\cvtag{HTML/CSS}
+\cvtag{Tailwind}
+
+\vspace{4pt}
+\cvgroup{Langages}
+\cvtag{Python}
+\cvtag{Java}
+\cvtag{C}
+\cvtag{SQL}
+
+\vspace{4pt}
+\cvgroup{IA \& automatisation}
+\cvtag{Ollama}
+\cvtag{n8n}
+\cvtag{Prompt engineering}
+
+\vspace{4pt}
+\cvgroup{Outils}
+\cvtag{Git}
+\cvtag{Docker}
+\cvtag{Linux}
+\cvtag{\LaTeX}
+
+\cvsection{Langues}
+
+\textbf{Français et créole réunionnais}
+
+Langues maternelles
+
+\divider
+\textbf{Anglais} --- Niveau B2
+
+\cvsection{Centres d'intérêt}
+
+\cvtag{Veille IA}
+\cvtag{Vie privée}
+\cvtag{Cyclisme}
+\cvtag{Jeux vidéo}
+
+\end{paracol}
+
+\end{document}
