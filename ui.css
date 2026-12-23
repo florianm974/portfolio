@@ -1,7 +1,7 @@
 /* ==========================================================================
    ui.css — Primitives d'interface partagées (à utiliser avec tokens.css)
    Source de vérité : repos/design-system/ui.css
-   Utilisé par : KSOS, pages d'erreur, nouveaux projets.
+   Utilisé par : pages d'erreur, nouveaux projets.
    florian-links / prompt-forge / portfolio conservent leurs composants
    inline historiques, alignés sur les mêmes tokens (voir DESIGN.md).
    ========================================================================== */
