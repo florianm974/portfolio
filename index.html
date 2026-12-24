@@ -422,8 +422,8 @@
       .tag.learning { border-style: dashed; color: var(--text-muted); }
       .tag.learning:hover { border-color: var(--accent); color: var(--accent); }
 
-      /* FORMATION */
-      #formation { padding: 0 0 5rem; }
+      /* EXPÉRIENCE & FORMATION */
+      #experience, #formation { padding: 0 0 5rem; }
       .formation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
       .formation-card {
         background: var(--surface);
@@ -450,6 +450,7 @@
         margin-bottom: .3rem;
       }
       .formation-sub { font-size: .9rem; color: var(--text-soft); }
+      .xp-desc { font-size: .9rem; color: var(--text-soft); line-height: 1.65; margin-top: .6rem; }
 
       /* PROJECTS */
       #projects { padding: 3rem 0 7rem; }
@@ -734,9 +735,11 @@
         .container { padding: 0 1.5rem; }
         footer { padding: 1.5rem; }
       }
-      @media (max-width: 580px) {
+      @media (max-width: 760px) {
         .nav-links { display: none; }
         .nav-burger { display: flex; }
+      }
+      @media (max-width: 580px) {
         .hero-cta { flex-direction: column; align-items: center; }
         .stats-row { gap: 1.5rem; }
         .stat-value { font-size: 1.8rem; }
@@ -770,6 +773,7 @@
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
       <a href="#about">À Propos</a>
+      <a href="#experience">Expérience</a>
       <a href="#formation">Formation</a>
       <a href="#projects">Projets</a>
       <a href="#contact">Contact</a>
@@ -779,6 +783,7 @@
       <a href="#hero" class="nav-logo">Florian</a>
       <ul class="nav-links">
         <li><a href="#about">À Propos</a></li>
+        <li><a href="#experience">Expérience</a></li>
         <li><a href="#formation">Formation</a></li>
         <li><a href="#projects">Projets</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -948,6 +953,27 @@
       </div>
     </section>
 
+    <!-- EXPÉRIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="orn-divider reveal" aria-hidden="true"><span></span></div>
+        <div class="reveal">
+          <h2 class="s-title">Expérience</h2>
+        </div>
+        <div class="formation-grid">
+          <div class="formation-card reveal">
+            <p class="formation-year">Stage · Déc. 2026 - Janv. 2027</p>
+            <p class="formation-title">Étude et mise en place d'outils IA</p>
+            <p class="formation-sub">ID Logistics Océan Indien · Le Port — Service SI et Projets opérationnels</p>
+            <p class="xp-desc">
+              Analyse du besoin, conception d'outils d'aide à la décision IA pour les entrepôts,
+              tests et mise en production. Stage de 175 h dans le cadre de la L3 Informatique.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FORMATION -->
     <section id="formation">
       <div class="container">
@@ -984,22 +1010,16 @@
             <div class="proj-featured-inner">
               <div class="proj-visual" aria-hidden="true">
                 <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
-                  <rect x="12" y="14" width="86" height="82" rx="2" stroke="var(--accent)" stroke-width="1.4"/>
-                  <circle cx="24" cy="26" r="2.5" fill="var(--fg)"/>
-                  <circle cx="34" cy="26" r="2.5" fill="var(--fg)"/>
-                  <circle cx="44" cy="26" r="2.5" fill="var(--fg)"/>
-                  <circle cx="54" cy="26" r="2.5" fill="var(--fg)"/>
-                  <circle cx="64" cy="26" r="2.5" fill="var(--fg)"/>
-                  <circle cx="24" cy="38" r="2.5" fill="var(--fg)"/>
-                  <circle cx="24" cy="50" r="2.5" fill="var(--fg)"/>
-                  <circle cx="24" cy="62" r="2.5" fill="var(--fg)"/>
-                  <circle cx="24" cy="74" r="2.5" fill="var(--fg)"/>
-                  <circle cx="34" cy="50" r="2.5" fill="var(--accent)"/>
-                  <circle cx="44" cy="50" r="2.5" fill="var(--accent)"/>
-                  <circle cx="54" cy="50" r="2.5" fill="var(--accent)"/>
-                  <circle cx="64" cy="50" r="2.5" fill="var(--accent)"/>
-                  <circle cx="84" cy="84" r="3.5" fill="var(--accent)"/>
-                  <text x="55" y="100" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono,monospace" font-size="7" letter-spacing="2">KSOS</text>
+                  <g fill="var(--accent)">
+                    <!-- K en point-matrix, même langage que les marks des autres cartes -->
+                    <circle cx="31" cy="19" r="3"/><circle cx="79" cy="19" r="3"/>
+                    <circle cx="31" cy="31" r="3"/><circle cx="67" cy="31" r="3"/>
+                    <circle cx="31" cy="43" r="3"/><circle cx="55" cy="43" r="3"/>
+                    <circle cx="31" cy="55" r="3"/><circle cx="43" cy="55" r="3"/>
+                    <circle cx="31" cy="67" r="3"/><circle cx="55" cy="67" r="3"/>
+                    <circle cx="31" cy="79" r="3"/><circle cx="67" cy="79" r="3"/>
+                    <circle cx="31" cy="91" r="3"/><circle cx="79" cy="91" r="3"/>
+                  </g>
                 </svg>
               </div>
               <div>
