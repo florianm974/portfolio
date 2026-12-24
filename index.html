@@ -533,6 +533,9 @@
       }
       .proj-card:hover .proj-visual img,
       .proj-card:hover .proj-thumb img { transform: scale(1.03); }
+      img.theme-shot-light { display: none; }
+      html.light img.theme-shot-light { display: block; }
+      html.light img.theme-shot-dark { display: none; }
       .proj-badge {
         font-family: var(--font-mono);
         font-size: .58rem;
@@ -1026,7 +1029,17 @@
             <div class="proj-featured-inner">
               <div class="proj-visual">
                 <img
-                  src="./assets/projects/ksos.webp"
+                  class="theme-shot-dark"
+                  src="./assets/projects/ksos-dark.webp"
+                  alt="Aperçu du portail KSOS"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="theme-shot-light"
+                  src="./assets/projects/ksos-light.webp"
                   alt="Aperçu du portail KSOS"
                   width="1200"
                   height="750"
@@ -1058,7 +1071,17 @@
           <div class="proj-card reveal">
             <div class="proj-thumb">
               <img
-                src="./assets/projects/prompt-forge.webp"
+                class="theme-shot-dark"
+                src="./assets/projects/prompt-forge-dark.webp"
+                alt="Aperçu de Prompt Forge"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-shot-light"
+                src="./assets/projects/prompt-forge-light.webp"
                 alt="Aperçu de Prompt Forge"
                 width="1200"
                 height="750"
@@ -1086,7 +1109,17 @@
           <div class="proj-card reveal">
             <div class="proj-thumb">
               <img
-                src="./assets/projects/florian-links.webp"
+                class="theme-shot-dark"
+                src="./assets/projects/florian-links-dark.webp"
+                alt="Aperçu de Florian Links"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-shot-light"
+                src="./assets/projects/florian-links-light.webp"
                 alt="Aperçu de Florian Links"
                 width="1200"
                 height="750"
@@ -1195,9 +1228,9 @@
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
           const labels = {
-            auto: "Thème automatique",
+            auto: "Thème automatique, cliquer pour changer de thème",
             light: "Thème clair, cliquer pour le thème sombre",
-            dark: "Thème sombre, cliquer pour le thème automatique",
+            dark: "Thème sombre, cliquer pour le thème clair",
           };
           if (toggle) {
             toggle.setAttribute("aria-label", labels[mode]);
@@ -1220,7 +1253,7 @@
         media.addEventListener("change", apply);
         if (toggle) {
           toggle.addEventListener("click", function () {
-            mode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
+            mode = isLight() ? "dark" : "light";
             try { localStorage.setItem("theme", mode); } catch (e) {}
             apply();
           });
