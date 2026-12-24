@@ -1228,9 +1228,9 @@
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
           const labels = {
-            auto: "Thème automatique, cliquer pour changer de thème",
+            auto: "Thème automatique, cliquer pour le thème clair",
             light: "Thème clair, cliquer pour le thème sombre",
-            dark: "Thème sombre, cliquer pour le thème clair",
+            dark: "Thème sombre, cliquer pour le thème automatique",
           };
           if (toggle) {
             toggle.setAttribute("aria-label", labels[mode]);
@@ -1253,7 +1253,7 @@
         media.addEventListener("change", apply);
         if (toggle) {
           toggle.addEventListener("click", function () {
-            mode = isLight() ? "dark" : "light";
+            mode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
             try { localStorage.setItem("theme", mode); } catch (e) {}
             apply();
           });
