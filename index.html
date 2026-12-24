@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Florian · Informatique &amp; IA · La Réunion</title>
+    <title>Florian Marianne · Informatique &amp; IA · La Réunion</title>
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="description" content="Étudiant L3 Informatique à l'Université de La Réunion, spécialisé en IA et développement full-stack. Découvrez mes projets et contactez-moi." />
-    <meta property="og:title" content="Florian · Informatique &amp; IA · La Réunion" />
+    <link rel="canonical" href="https://florianm974.github.io/portfolio/" />
+    <meta property="og:title" content="Florian Marianne · Informatique &amp; IA · La Réunion" />
     <meta property="og:description" content="Étudiant L3 en IA &amp; dev full-stack. Projets : KSOS, Prompt Forge, Florian Links." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://florianm974.github.io/portfolio/" />
@@ -51,6 +52,42 @@
         overflow-x: hidden;
         transition: background .3s, color .3s;
       }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 1rem;
+        z-index: 2000;
+        background: var(--accent);
+        color: var(--on-accent);
+        padding: .6rem 1rem;
+        font-family: var(--font-mono);
+        font-size: .68rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .skip-link:focus { top: 1rem; }
+      #main:focus { outline: none; }
 
       /* dot-grid signature */
       body::before {
@@ -268,11 +305,11 @@
       .hero-content { position: relative; z-index: 2; text-align: center; max-width: 760px; }
       .hero-name {
         font-family: var(--font-display);
-        font-size: clamp(3rem, 10vw, 6.5rem);
+        font-size: clamp(2.2rem, 7vw, 4.6rem);
         font-weight: 400;
         color: var(--fg);
-        letter-spacing: .04em;
-        line-height: 1;
+        letter-spacing: .03em;
+        line-height: 1.05;
         margin-bottom: .6rem;
       }
       .hero-role {
@@ -355,6 +392,7 @@
       .btn-form { background: transparent; border-color: var(--fg); color: var(--fg); }
       .btn-form::after { background: var(--fg); }
       .btn-form:hover { color: var(--bg); }
+      .btn:disabled { opacity: .6; cursor: wait; }
 
       /* LAYOUT */
       .container { max-width: 1120px; margin: 0 auto; padding: 0 3rem; position: relative; z-index: 1; }
@@ -419,8 +457,6 @@
         cursor: default;
       }
       .tag:hover { border-color: var(--accent); color: var(--accent); }
-      .tag.learning { border-style: dashed; color: var(--text-muted); }
-      .tag.learning:hover { border-color: var(--accent); color: var(--accent); }
 
       /* EXPÉRIENCE & FORMATION */
       #experience, #formation { padding: 0 0 5rem; }
@@ -477,25 +513,26 @@
       .proj-card:hover::before { transform: scaleX(1); }
 
       .proj-featured { grid-column: 1/-1; }
-      .proj-featured-inner { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
-      .proj-visual {
-        width: 175px; height: 175px;
+      .proj-featured-inner { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 3rem; align-items: center; }
+      .proj-visual,
+      .proj-thumb {
         border: 1px solid var(--line);
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
         background: var(--surface-2);
         position: relative;
         overflow: hidden;
+        aspect-ratio: 16 / 10;
       }
-      .proj-visual::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
-        background-size: 16px 16px;
-        opacity: .5;
+      .proj-visual { width: 100%; max-width: 420px; flex-shrink: 0; }
+      .proj-thumb { margin-bottom: 1.7rem; }
+      .proj-visual img,
+      .proj-thumb img {
+        width: 100%; height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform .5s var(--ease);
       }
-      .proj-visual svg { position: relative; z-index: 1; }
+      .proj-card:hover .proj-visual img,
+      .proj-card:hover .proj-thumb img { transform: scale(1.03); }
       .proj-badge {
         font-family: var(--font-mono);
         font-size: .58rem;
@@ -508,15 +545,6 @@
         gap: .6rem;
       }
       .proj-badge::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
-      .proj-mark {
-        position: absolute;
-        top: 1.6rem; right: 1.8rem;
-        width: 44px; height: 52px;
-        opacity: .55;
-        transition: opacity .3s;
-        pointer-events: none;
-      }
-      .proj-card:hover .proj-mark { opacity: 1; }
       .proj-name {
         font-family: var(--font-display);
         font-size: 1.4rem;
@@ -561,10 +589,24 @@
         font-size: 1.05rem;
         font-weight: 300;
         color: var(--text-soft);
-        margin-bottom: 2.8rem;
+        margin-bottom: 1.4rem;
         line-height: 1.8;
       }
       .contact-q em { color: var(--accent); font-style: normal; }
+      .contact-email {
+        font-family: var(--font-mono);
+        font-size: .78rem;
+        letter-spacing: .08em;
+        margin-bottom: 2.4rem;
+      }
+      .contact-email a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: .2rem;
+        transition: border-color .3s;
+      }
+      .contact-email a:hover { border-color: var(--accent); }
       .social-row { display: flex; gap: 1.4rem; justify-content: center; margin-top: 2.8rem; flex-wrap: wrap; }
       .soc-btn {
         font-family: var(--font-mono);
@@ -683,24 +725,6 @@
         .back-to-top { bottom: 1rem; right: 1rem; }
       }
 
-      /* CURSOR */
-      .cursor-follower {
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        width: 240px; height: 240px;
-        border-radius: 50%;
-        background: radial-gradient(circle, var(--accent-dim) 0%, transparent 65%);
-        transform: translate(-50%,-50%) scale(0);
-        opacity: 0;
-        transition: opacity .6s, transform .6s;
-        will-change: transform;
-      }
-      .cursor-follower.visible { opacity: 1; transform: translate(-50%,-50%) scale(1); }
-
-      /* PARTICLES CANVAS */
-      #particles-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-
       /* CHAR REVEAL */
       .char-reveal {
         display: inline-block;
@@ -730,7 +754,7 @@
         .proj-grid { grid-template-columns: 1fr; }
         .proj-featured { grid-column: auto; }
         .proj-featured-inner { grid-template-columns: 1fr; gap: 2rem; }
-        .proj-visual { display: none; }
+        .proj-visual { max-width: 420px; }
         .hero-glyph { display: none; }
         .container { padding: 0 1.5rem; }
         footer { padding: 1.5rem; }
@@ -748,7 +772,7 @@
         * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
       }
     </style>
-    <noscript><style>.cursor-follower,#particles-canvas{display:none!important}.reveal{opacity:1!important;transform:none!important}.char-reveal{opacity:1!important;transform:none!important}</style></noscript>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}.char-reveal{opacity:1!important;transform:none!important}</style></noscript>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -769,10 +793,10 @@
     </script>
   </head>
   <body>
-    <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Aller au contenu</a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
-      <a href="#about">À Propos</a>
+      <a href="#about">À propos</a>
       <a href="#experience">Expérience</a>
       <a href="#formation">Formation</a>
       <a href="#projects">Projets</a>
@@ -782,7 +806,7 @@
     <nav>
       <a href="#hero" class="nav-logo">Florian</a>
       <ul class="nav-links">
-        <li><a href="#about">À Propos</a></li>
+        <li><a href="#about">À propos</a></li>
         <li><a href="#experience">Expérience</a></li>
         <li><a href="#formation">Formation</a></li>
         <li><a href="#projects">Projets</a></li>
@@ -798,6 +822,7 @@
       </button>
     </nav>
 
+    <main id="main" tabindex="-1">
     <section id="hero">
       <div class="hero-banner" aria-hidden="true"></div>
       <svg class="hero-glyph hero-glyph-tl" width="180" height="180" viewBox="0 0 180 180" fill="none" aria-hidden="true">
@@ -851,14 +876,15 @@
             />
             <span class="hero-avatar-fallback" aria-hidden="true">FM</span>
           </a>
-          <h1 class="hero-name">Florian</h1>
+          <h1 class="hero-name">Florian Marianne</h1>
           <p class="hero-where"><span>Étudiant L3 Info</span> · La Réunion</p>
         </div>
-        <p class="hero-role" aria-live="polite"><span id="type-role"></span><span class="caret" aria-hidden="true">_</span></p>
+        <p class="sr-only">Étudiant en L3 Informatique, développement web et IA.</p>
+        <p class="hero-role" aria-hidden="true"><span id="type-role"></span><span class="caret" aria-hidden="true">_</span></p>
         <div class="hero-line" aria-hidden="true"><span></span></div>
         <p class="hero-desc">
           Je construis des <strong>outils IA concrets</strong>, des automatisations et des
-          expériences web. Passionné par les systèmes privacy-first et l'open-source.
+          expériences web. Passionné par l'IA, les outils privacy-first et l'open-source.
         </p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-accent"><span>Voir mes projets</span></a>
@@ -873,7 +899,7 @@
       <div class="container">
         <div class="orn-divider reveal" aria-hidden="true"><span></span></div>
         <div class="reveal">
-          <h2 class="s-title">À Propos</h2>
+          <h2 class="s-title">À propos</h2>
         </div>
         <div class="about-grid">
           <div class="about-text reveal">
@@ -911,27 +937,17 @@
               <div class="tags">
                 <span class="tag">Prompt Engineering</span>
                 <span class="tag">Ollama</span>
-                <span class="tag">LLM</span>
                 <span class="tag">n8n</span>
               </div>
             </div>
             <div class="stack-row">
-              <p class="stack-label">Web & Outils</p>
+              <p class="stack-label">Outils</p>
               <div class="tags">
                 <span class="tag">Tailwind CSS</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">PHP</span>
                 <span class="tag">Docker</span>
                 <span class="tag">Git</span>
                 <span class="tag">Linux</span>
-              </div>
-            </div>
-            <div class="stack-row">
-              <p class="stack-label">En apprentissage</p>
-              <div class="tags">
-                <span class="tag learning">FastAPI</span>
-                <span class="tag learning">React</span>
-                <span class="tag learning">PostgreSQL</span>
+                <span class="tag">LaTeX</span>
               </div>
             </div>
           </div>
@@ -1008,33 +1024,29 @@
           <!-- KSOS featured -->
           <div class="proj-card proj-featured reveal">
             <div class="proj-featured-inner">
-              <div class="proj-visual" aria-hidden="true">
-                <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
-                  <g fill="var(--accent)">
-                    <!-- K en point-matrix, même langage que les marks des autres cartes -->
-                    <circle cx="31" cy="19" r="3"/><circle cx="79" cy="19" r="3"/>
-                    <circle cx="31" cy="31" r="3"/><circle cx="67" cy="31" r="3"/>
-                    <circle cx="31" cy="43" r="3"/><circle cx="55" cy="43" r="3"/>
-                    <circle cx="31" cy="55" r="3"/><circle cx="43" cy="55" r="3"/>
-                    <circle cx="31" cy="67" r="3"/><circle cx="55" cy="67" r="3"/>
-                    <circle cx="31" cy="79" r="3"/><circle cx="67" cy="79" r="3"/>
-                    <circle cx="31" cy="91" r="3"/><circle cx="79" cy="91" r="3"/>
-                  </g>
-                </svg>
+              <div class="proj-visual">
+                <img
+                  src="./assets/projects/ksos.webp"
+                  alt="Aperçu du portail KSOS"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div>
                 <p class="proj-badge">Projet Principal · 2026 - présent</p>
                 <h3 class="proj-name lg">KSOS</h3>
                 <p class="proj-desc">
-                  Portail collaboratif regroupant les jeux et projets de quatre développeurs.
-                  Recherche instantanée, filtres par catégorie, dates de dernier push
-                  via l'API GitHub et accès hors-ligne.
+                  Portail regroupant les jeux de quatre développeurs. Cartes générées
+                  dynamiquement depuis un fichier JSON, thème clair/sombre automatique,
+                  accessibilité et interface responsive. Conception et développement du portail.
                 </p>
                 <div class="proj-tags">
                   <span class="ptag">Vanilla JS</span>
-                  <span class="ptag">Tailwind CSS</span>
-                  <span class="ptag">GitHub API</span>
-                  <span class="ptag">Service Worker</span>
+                  <span class="ptag">HTML/CSS</span>
+                  <span class="ptag">JSON</span>
+                  <span class="ptag">GitHub Pages</span>
                 </div>
                 <a href="https://florianm974.github.io/KSOS/" class="proj-link" target="_blank" rel="noopener noreferrer">Voir le site</a>
                 <a href="https://github.com/florianm974/KSOS" class="proj-link" target="_blank" rel="noopener noreferrer" style="margin-left:1rem">GitHub</a>
@@ -1044,20 +1056,22 @@
 
           <!-- Prompt Forge -->
           <div class="proj-card reveal">
-            <svg class="proj-mark" viewBox="0 0 44 52" fill="none" aria-hidden="true">
-              <g fill="var(--accent)">
-                <circle cx="10" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="28" cy="12" r="2.4"/><circle cx="37" cy="12" r="2.4"/>
-                <circle cx="10" cy="21" r="2.4"/><circle cx="19" cy="21" r="2.4"/>
-                <circle cx="10" cy="30" r="2.4"/><circle cx="19" cy="30" r="2.4"/>
-                <circle cx="10" cy="39" r="2.4"/>
-              </g>
-            </svg>
+            <div class="proj-thumb">
+              <img
+                src="./assets/projects/prompt-forge.webp"
+                alt="Aperçu de Prompt Forge"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p class="proj-badge">Outil IA · 2026</p>
             <h3 class="proj-name">Prompt Forge</h3>
             <p class="proj-desc">
               Builder de prompts IA en JavaScript vanilla, sans dépendances.
               Modes chatbot et génération d'images, templates par cas d'usage,
-              export et partage par URL.
+              tags dynamiques, historique local, export et partage par URL.
             </p>
             <div class="proj-tags">
               <span class="ptag">JavaScript</span>
@@ -1070,12 +1084,16 @@
 
           <!-- florian-links -->
           <div class="proj-card reveal">
-            <svg class="proj-mark" viewBox="0 0 44 52" fill="none" aria-hidden="true">
-              <g fill="var(--accent)">
-                <circle cx="10" cy="12" r="2.4"/><circle cx="10" cy="21" r="2.4"/><circle cx="10" cy="30" r="2.4"/><circle cx="10" cy="39" r="2.4"/>
-                <circle cx="19" cy="39" r="2.4"/><circle cx="28" cy="39" r="2.4"/><circle cx="37" cy="39" r="2.4"/>
-              </g>
-            </svg>
+            <div class="proj-thumb">
+              <img
+                src="./assets/projects/florian-links.webp"
+                alt="Aperçu de Florian Links"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p class="proj-badge">Design · 2024</p>
             <h3 class="proj-name">Florian Links</h3>
             <p class="proj-desc">
@@ -1106,17 +1124,20 @@
           <p class="contact-q">
             Ouvert à toute collaboration intéressante, en remote ou depuis La Réunion.
           </p>
-          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <p class="contact-email">
+            <a href="mailto:flo.marianne31@proton.me">flo.marianne31@proton.me</a>
+          </p>
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="41d10bad-6cdf-464d-9565-7ea403ad3c62">
             <input type="hidden" name="subject" value="Portfolio - Nouveau message">
             <div class="form-row">
               <div class="form-group">
                 <label for="cf-name">Nom</label>
-                <input type="text" id="cf-name" name="name" required>
+                <input type="text" id="cf-name" name="name" autocomplete="name" required>
               </div>
               <div class="form-group">
                 <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="email" required>
+                <input type="email" id="cf-email" name="email" autocomplete="email" required>
               </div>
             </div>
             <div class="form-group">
@@ -1126,6 +1147,7 @@
             <div class="contact-actions">
               <button type="submit" class="btn btn-accent"><span>Envoyer</span></button>
             </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
           <div class="social-row">
             <a href="https://github.com/florianm974" class="soc-btn" target="_blank" rel="noopener noreferrer">
@@ -1151,12 +1173,13 @@
         </div>
       </div>
     </section>
+    </main>
 
     <button class="back-to-top" id="back-to-top" aria-label="Retour en haut">↑</button>
     <footer>
-      <span class="foot-text">© 2026 Florian · La Réunion</span>
+      <span class="foot-text">© 2026 Florian Marianne · La Réunion</span>
       <span class="foot-orn" aria-hidden="true"></span>
-      <span class="foot-text">Open to remote opportunities</span>
+      <span class="foot-text">Ouvert aux collaborations à distance</span>
     </footer>
 
     <script>
@@ -1261,7 +1284,12 @@
 
       /* --- ROLES TYPING LOOP --- */
       const roleEl = document.getElementById('type-role');
-      const roles = ['// AI Engineer', '// Dev Full-Stack', '// Automation & Agents', '// Privacy-first'];
+      const roles = [
+        '// Étudiant L3 Informatique',
+        '// Dev web & outils IA',
+        '// Automatisation & n8n',
+        '// Privacy-first & open source',
+      ];
       if (!rm && roleEl) {
         let ri = 0, ci = 0, deleting = false;
         (function typeRole() {
@@ -1277,69 +1305,37 @@
         roleEl.textContent = roles[0];
       }
 
-      /* --- CURSOR FOLLOWER --- */
-      if (!rm) {
-        const cursor = document.getElementById('cursor-follower');
-        let cx = window.innerWidth / 2, cy = window.innerHeight / 2, tx = cx, ty = cy;
-        document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; cursor.classList.add('visible'); });
-        document.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
-        (function anim() {
-          cx += (tx - cx) * .08;
-          cy += (ty - cy) * .08;
-          cursor.style.left = cx + 'px';
-          cursor.style.top = cy + 'px';
-          requestAnimationFrame(anim);
-        })();
-      }
-
-      /* --- PARTICLES --- */
-      if (!rm) {
-        const cvs = document.createElement('canvas');
-        cvs.id = 'particles-canvas';
-        document.body.prepend(cvs);
-        const ctx = cvs.getContext('2d');
-        const color = () => document.documentElement.classList.contains('light') ? '20,20,20' : '255,255,255';
-        let w, h, pts = [];
-        function resize() { w = cvs.width = innerWidth; h = cvs.height = innerHeight; }
-        resize();
-        window.addEventListener('resize', resize);
-        for (let i = 0; i < 16; i++) {
-          pts.push({
-            x: Math.random() * w, y: Math.random() * h,
-            r: Math.random() * 1.1 + .3,
-            dx: (Math.random() - .5) * .1, dy: (Math.random() - .5) * .1,
-            o: Math.random() * .13 + .04, phase: Math.random() * Math.PI * 2
-          });
-        }
-        (function draw(t) {
-          ctx.clearRect(0, 0, w, h);
-          for (const p of pts) {
-            p.x += p.dx; p.y += p.dy;
-            if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-            if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-            const tw = Math.sin(t * .001 + p.phase) * .3 + .7;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${color()},${p.o * tw})`;
-            ctx.fill();
+      /* --- CONTACT FORM (AJAX) --- */
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+      if (contactForm && formStatus) {
+        contactForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const submitBtn = contactForm.querySelector('button[type="submit"]');
+          formStatus.textContent = "Envoi en cours...";
+          formStatus.className = "form-status";
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const res = await fetch(contactForm.action, {
+              method: "POST",
+              body: new FormData(contactForm),
+              headers: { Accept: "application/json" },
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.success) {
+              formStatus.textContent = "Message envoyé. Je te réponds dès que possible.";
+              formStatus.className = "form-status success";
+              contactForm.reset();
+            } else {
+              formStatus.textContent = data.message || "Une erreur est survenue. Réessaie ou écris-moi par email.";
+              formStatus.className = "form-status error";
+            }
+          } catch (_) {
+            formStatus.textContent = "Impossible d'envoyer le message. Réessaie ou écris-moi par email.";
+            formStatus.className = "form-status error";
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
           }
-          requestAnimationFrame(draw);
-        })();
-      }
-
-      /* --- MAGNETIC BUTTONS --- */
-      if (!rm) {
-        document.querySelectorAll('.btn').forEach(btn => {
-          btn.addEventListener('mousemove', e => {
-            const r = btn.getBoundingClientRect();
-            const x = e.clientX - r.left - r.width / 2;
-            const y = e.clientY - r.top - r.height / 2;
-            const d = Math.sqrt(x * x + y * y);
-            const s = Math.min(6, d * .1);
-            const a = Math.atan2(y, x);
-            btn.style.transform = `translate(${Math.cos(a) * s}px,${Math.sin(a) * s}px)`;
-          });
-          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
         });
       }
 
@@ -1383,25 +1379,27 @@
       });
 
       /* --- COUNTER --- */
-      if (!rm) {
-        document.querySelectorAll('.stat-value').forEach(el => {
-          const target = parseInt(el.dataset.count, 10);
-          if (isNaN(target)) return;
-          const suffix = el.dataset.suffix || '';
-          const obs = new IntersectionObserver(([e]) => {
-            if (!e.isIntersecting) return;
-            let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 35));
-            const t = setInterval(() => {
-              cur += step;
-              if (cur >= target) { cur = target; clearInterval(t); }
-              el.textContent = cur + suffix;
-            }, 40);
-            obs.unobserve(el);
-          }, { threshold: .4 });
-          obs.observe(el);
-        });
-      }
+      document.querySelectorAll('.stat-value').forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        if (isNaN(target)) return;
+        const suffix = el.dataset.suffix || '';
+        if (rm) {
+          el.textContent = target + suffix;
+          return;
+        }
+        const obs = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 35));
+          const t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(t); }
+            el.textContent = cur + suffix;
+          }, 40);
+          obs.unobserve(el);
+        }, { threshold: .4 });
+        obs.observe(el);
+      });
 
       /* --- AVATAR FALLBACK --- */
       const heroAvatar = document.getElementById('hero-avatar');
