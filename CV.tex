@@ -2,7 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[left=1.2cm,right=1.2cm,top=0.9cm,bottom=0.8cm]{geometry}
+\usepackage[left=1.2cm,right=1.2cm,top=1cm,bottom=0.8cm]{geometry}
 \usepackage{paracol}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -23,7 +23,7 @@
 \color{SlateGrey}
 
 % ---------- Listes ----------
-\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1pt,parsep=0pt,
+\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=1pt,parsep=0pt,
   label={\color{Burgundy}\small\textbullet}}
 
 % ---------- Icônes dessinées (pas de FontAwesome disponible) ----------
@@ -42,22 +42,22 @@
 
 % ---------- Titre de section ----------
 \newcommand{\cvsection}[1]{%
-  \vspace{5pt}%
+  \vspace{9pt}%
   {\color{DarkBurgundy}\large\bfseries\MakeUppercase{#1}}\par
   \nointerlineskip\vspace{2pt}%
   {\color{DarkBurgundy}\rule{\linewidth}{1.6pt}}\par
-  \vspace{4pt}}
+  \vspace{5pt}}
 
 % ---------- Entrée : titre, sous-titre, date et lieu avec icônes ----------
 \newcommand{\cvevent}[4]{%
   {\large #1}\par
   \ifx\relax#2\relax\else{\color{Burgundy}\bfseries #2}\par\fi
   {\small\color{LightGrey}#3\ifx\relax#4\relax\else\quad|\quad #4\fi}\par
-  \vspace{3pt}}
+  \vspace{1pt}}
 
 % ---------- Séparateur pointillé ----------
 \newcommand{\divider}{\vspace{2pt}\par\noindent
-  \tikz\draw[dash pattern=on 2pt off 2pt,LightGrey!55](0,0)--(\linewidth,0);\par\vspace{3pt}}
+  \tikz\draw[dash pattern=on 2pt off 2pt,LightGrey!55](0,0)--(\linewidth,0);\par\vspace{1pt}}
 
 % ---------- Tag arrondi ----------
 \newcommand{\cvtag}[1]{\leavevmode%
@@ -65,16 +65,16 @@
     inner xsep=1.1ex,inner ysep=0.8ex,text height=1.5ex,text depth=.25ex,
     rounded corners=0.5ex](char){\small #1};\hskip 3pt minus 1pt\relax}
 
-\linespread{1.0}\selectfont
+\linespread{1.04}\selectfont
 
-\newcommand{\cvgroup}[1]{{\small\bfseries\color{LightGrey}#1}\par\vspace{3pt}}
+\newcommand{\cvgroup}[1]{{\small\bfseries\color{LightGrey}#1}\par\vspace{1pt}}
 
 \begin{document}\raggedright
 
 % =========================== EN-TÊTE ===========================
 {\Huge\bfseries\MakeUppercase{Florian Marianne}}\par
 \vspace{4pt}
-{\color{DarkBurgundy}\bfseries Étudiant en L3 Informatique \quad·\quad Développement web \& IA}\par
+{\color{DarkBurgundy}\bfseries Étudiant en L3 Informatique \quad·\quad IA, automatisation \& développement web}\par
 \vspace{6pt}
 {\small\bfseries
 \href{mailto:flo.marianne31@proton.me}{{\color{Burgundy}@}\ flo.marianne31@proton.me}
@@ -86,21 +86,22 @@
 \hfill
 \href{https://florianm974.github.io/portfolio/}{{\color{Burgundy}\bfseries Portfolio}\ \ florianm974.github.io/portfolio}}\par
 
-\columnratio{0.64}
+\columnratio{0.60}
 \begin{paracol}{2}
 
 % =========================== COLONNE GAUCHE ===========================
 
 \cvsection{Profil}
 
-Étudiant en L3 Informatique à l'Université de La Réunion, passionné par l'IA, l'automatisation et les outils respectueux de la vie privée. Je développe des projets web en JavaScript et fais tourner des modèles de langage en local. Objectif : master IA.
+Étudiant en L3 Informatique, je vise le métier d'ingénieur en IA. En stage chez ID Logistics, je travaille sur l'automatisation documentaire ; en parallèle, je développe des outils web et expérimente des modèles de langage en local.
 
 \cvsection{Expérience}
 
-\cvevent{Stagiaire -- Étude et mise en place d'outils IA}{ID Logistics Océan Indien}{12/2026 -- 01/2027}{Le Port}
+\cvevent{Stagiaire -- Étude et mise en place d'outils IA}{ID Logistics Océan Indien}{déc. 2026 -- janv. 2027}{Le Port}
 \begin{itemize}
-  \item Service SI et Projets opérationnels : réflexion et mise en place d'outils d'aide à la décision IA pour les entrepôts.
-  \item Analyse du besoin, conception d'outils IA adaptés, tests et mise en production (175 h, L3 Informatique).
+  \item Automatisation documentaire (factures et documents de transport) au service SI et Projets opérationnels : études en deux phases.
+  \item Étude, en binôme, d'outils IA d'aide à la décision pour les entrepôts.
+  \item Environnement : Power Automate, Python, SQL.
 \end{itemize}
 
 
@@ -114,29 +115,19 @@
 
 \divider
 
-\cvevent{KSOS}{Portail collaboratif de développeurs}{2026}{JavaScript, HTML/CSS}
+\cvevent{KSOS}{Portail collaboratif de développeurs}{2026}{JavaScript, Tailwind, GitHub API}
 \begin{itemize}
-  \item Portail regroupant les jeux de quatre développeurs.
+  \item Portail réunissant les jeux de quatre développeurs : conception du design et des fonctionnalités.
+  \item Cartes générées depuis un fichier JSON, mode hors ligne (Service Worker), interface responsive et accessible.
 \end{itemize}
 
 \divider
 
 \cvevent{Veille IA automatisée}{Projet personnel}{2026}{n8n, Docker, Ollama}
 \begin{itemize}
-  \item Workflow local : flux RSS, résumé par un LLM, envoi sur Discord.
+  \item Prototype de workflow local : flux RSS, résumé par un modèle open source (Qwen via Ollama), envoi sur Discord.
+  \item Résumés générés en local ; prochaine étape : serveur dédié.
 \end{itemize}
-
-\cvsection{Formation}
-
-\cvevent{Licence Informatique (en cours)}{Université de La Réunion}{2024 -- 2027}{Saint-Denis}
-\begin{itemize}
-  \item Algorithmique, programmation (Python, C, Java, OCaml), bases de données, réseaux et systèmes.
-  \item Projets : visualiseur 3D (C/SDL2), application Java EE en binôme, jeu Python orienté objet.
-\end{itemize}
-
-\divider
-
-\cvevent{Baccalauréat général}{Lycée de Trois-Bassins}{2024}{}
 
 % =========================== COLONNE DROITE ===========================
 \switchcolumn
@@ -169,11 +160,24 @@
 \cvtag{Linux}
 \cvtag{\LaTeX}
 
+\cvsection{Formation}
+
+{\bfseries Licence Informatique}\par
+{\color{Burgundy}\bfseries Université de La Réunion}\par
+{\small\color{LightGrey}2024 -- 2027 (en cours)}\par
+\vspace{3pt}
+{\small Algorithmique, programmation, bases de données, réseaux et systèmes.\par
+\vspace{3pt}
+Projets : visualiseur 3D (C/SDL2), gestion d'emplois du temps avec détection de conflits (Java EE, en binôme), jeu Python orienté objet.\par}
+\divider
+{\bfseries Baccalauréat général}\par
+{\small\color{LightGrey}2024, Lycée de Trois-Bassins\\Maths, Sciences de l'ingénieur}\par
+
 \cvsection{Certifications}
 
 \textbf{Gemini Certified Student -- University}
 
-{\small\color{LightGrey}Google for Education | 12/2026 -- 12/2029}
+{\small\color{LightGrey}Google for Education\\déc. 2026 -- déc. 2029}
 
 \cvsection{Langues}
 
@@ -183,6 +187,10 @@ Langues maternelles
 
 \divider
 \textbf{Anglais} --- Niveau B2
+
+\cvsection{Mobilité}
+
+Permis B, véhiculé
 
 \cvsection{Centres d'intérêt}
 
